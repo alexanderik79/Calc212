@@ -1,0 +1,131 @@
+:root {
+  --bg: #0f172a; --card: #1e293b; --primary: #38bdf8; --text: #f8fafc;
+  --success: #22c55e; --danger: #ef4444; --warning: #fbbf24;
+}
+
+body { 
+  font-family: -apple-system, system-ui, sans-serif; 
+  background: var(--bg); 
+  display: flex; 
+  justify-content: center; 
+  padding: 10px; 
+  color: var(--text); 
+  margin: 0; 
+}
+
+.card { 
+  background: var(--card); 
+  padding: 12px; 
+  border-radius: 15px; 
+  width: 100%; 
+  max-width: 380px; 
+  border: 1px solid #334155; 
+}
+
+h2 { 
+  color: var(--primary); 
+  margin: 0 0 10px 0; 
+  font-size: 11px; 
+  text-align: center; 
+  text-transform: uppercase; 
+  letter-spacing: 1px;
+}
+
+/* НОВА СІТКА ДЛЯ ВЕРХНЬОЇ ПАНЕЛІ */
+.top-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 0.7fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.grid { 
+  display: grid; 
+  grid-template-columns: 1fr 1fr; 
+  gap: 8px; 
+  margin-bottom: 10px; 
+}
+
+.input-group { 
+  margin-bottom: 8px; 
+  position: relative; 
+}
+
+label { 
+  display: block; 
+  margin-bottom: 2px; 
+  font-size: 9px; 
+  color: #94a3b8; 
+  text-transform: uppercase; 
+  font-weight: 700; 
+}
+
+input, select { 
+  width: 100%; 
+  padding: 10px; 
+  background: #0f172a; 
+  border: 1px solid #334155; 
+  border-radius: 8px; 
+  color: white; 
+  font-size: 14px; 
+  outline: none; 
+  box-sizing: border-box; 
+}
+
+.copy-btn { 
+  position: absolute; 
+  right: 4px; 
+  bottom: 4px; 
+  background: var(--primary); 
+  color: #000; 
+  font-size: 9px; 
+  padding: 5px 8px; 
+  border-radius: 6px; 
+  cursor: pointer; 
+  font-weight: 900; 
+  border: none;
+}
+
+.results { 
+  display: grid; 
+  grid-template-columns: 1fr 1fr; 
+  gap: 6px; 
+  margin-top: 5px;
+}
+
+.res-card { 
+  background: #111827; 
+  padding: 8px; 
+  border-radius: 8px; 
+  text-align: center; 
+  border: 1px solid #1e293b; 
+}
+
+.val { 
+  display: block; 
+  font-size: 16px; 
+  font-weight: 800; 
+  color: var(--primary); 
+}
+
+.sub { 
+  font-size: 8px; 
+  color: #64748b; 
+  font-weight: 600; 
+  display: block; 
+}
+
+.unit-text { color: var(--warning); }
+
+#toast { 
+  position: fixed; 
+  top: 15px; 
+  background: var(--success); 
+  color: #000; 
+  padding: 8px 20px; 
+  border-radius: 30px; 
+  font-size: 12px; 
+  font-weight: 800; 
+  display: none; 
+  z-index: 2000; 
+}

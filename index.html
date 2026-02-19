@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Trade Master Pro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="toast">COPIED!</div>
+
+<div class="card">
+  <h2>📊 RISK MASTER</h2>
+
+  <div class="top-grid">
+    <div class="input-group">
+      <label>💰 Depo ($)</label>
+      <input type="number" id="deposit" value="1000" inputmode="decimal">
+    </div>
+    <div class="input-group">
+      <label>⚠️ Risk %</label>
+      <input type="number" id="risk" value="1" step="0.1" inputmode="decimal">
+    </div>
+    <div class="input-group">
+      <label style="color: var(--warning);">⭐ RR</label>
+      <input type="number" id="targetRR" value="3" step="0.1" inputmode="decimal">
+    </div>
+  </div>
+
+  <div class="input-group">
+    <label>⚙️ Asset Type</label>
+    <select id="assetType">
+      <option value="forex">Forex (Standard 100k)</option>
+      <option value="gold">Gold (100 oz)</option>
+      <option value="oil">Oil (1000 bbl)</option>
+      <option value="crypto">Crypto / Stocks / Indices</option>
+    </select>
+  </div>
+
+  <div class="input-group">
+    <label>📈 Entry Price</label>
+    <input type="number" id="entryPrice" value="1.08500" step="0.00001" inputmode="decimal">
+  </div>
+
+  <div class="grid">
+    <div class="input-group">
+      <label>🛑 Stop Loss</label>
+      <input type="number" id="stopPrice" value="1.08000" step="0.00001" style="border-color: var(--danger);" inputmode="decimal">
+      <button class="copy-btn" onclick="copyValue('stopPrice', true)">COPY</button>
+    </div>
+    <div class="input-group">
+      <label>🎯 Take Profit</label>
+      <input type="number" id="takePrice" value="1.10000" step="0.00001" style="border-color: var(--success);" inputmode="decimal">
+      <button class="copy-btn" onclick="copyValue('takePrice', true)">COPY</button>
+    </div>
+  </div>
+
+  <div class="results">
+    <div class="res-card" onclick="copyValue('resUnits', false)">
+      <span class="sub">T212 UNITS</span>
+      <span id="resUnits" class="val unit-text">0</span>
+    </div>
+    <div class="res-card" onclick="copyValue('resLot', false)">
+      <span class="sub">VANTAGE LOT</span>
+      <span id="resLot" class="val" style="color: #a78bfa;">0.00</span>
+    </div>
+
+    <div class="res-card">
+      <span class="sub">DIST (PTS)</span>
+      <span id="resPts" class="val" style="color: #94a3b8; font-size: 16px;">0</span>
+    </div>
+    <div class="res-card">
+      <span class="sub">RR RATIO</span>
+      <span id="resRR" class="val" style="font-size: 16px;">1:3.0</span>
+    </div>
+    <div class="res-card">
+      <span class="sub">LOSS $</span>
+      <span id="resRiskCash" class="val" style="color: var(--danger); font-size: 16px;">-$0</span>
+    </div>
+    <div class="res-card">
+      <span class="sub">PROFIT $</span>
+      <span id="resProfitCash" class="val" style="color: var(--success); font-size: 16px;">+$0</span>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
